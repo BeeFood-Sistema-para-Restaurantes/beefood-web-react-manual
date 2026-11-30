@@ -1207,7 +1207,7 @@ escrito de propósito bateria.
 | Domínio próprio | `manuais/dominio-proprio/` | ✅ Concluído |
 | TEF Stone (AutoTEF) | `manuais/tef-stone/` | ✅ Concluído |
 | TEF PayGo | `manuais/tef-paygo/` | ✅ Concluído |
-| Gaveta de dinheiro | `manuais/gaveta-dinheiro/` | ✅ Concluído |
+| Gaveta de dinheiro | `manuais/gaveta-dinheiro/` | ✅ Concluído (#55, refeito em 11/2026) |
 | Mercado Pago | `manuais/mercado-pago/` | ✅ Concluído |
 | BeeFood Entregador (app motoboy) | `manuais/app-entregadores/` | ✅ Concluído |
 | IA ChatGPT no WhatsApp | `manuais/ia-chatgpt-whatsapp/` | ✅ Concluído |
@@ -1294,6 +1294,50 @@ escrito de propósito bateria.
 > cabeçalhos de arquivo e nenhuma citação cruzada, contra 15 menções ao #121 espalhadas pelos
 > quatro manuais do totem, que se citam entre si. Histórico em
 > [`CHECKLIST-MANUAIS.md`](CHECKLIST-MANUAIS.md).
+
+### Manual de coisa física, desenho no lugar da tela que não existe — #55 refeito
+
+A gaveta de dinheiro ganhou tela no módulo de impressão 1.0.6.2, e o manual antigo dizia o
+contrário: *"não existe campo gaveta em Configuração do BeeFood web"*, com o print do driver
+do fabricante. O dono pediu manual novo com um limite incomum — *"aqui vc não tem como testar
+de fato, apenas confiar na configuração"* — e uma **imagem feita à mão** das funções contra
+impressora e gaveta. Detalhe em
+[`MEMORIA.md`](../../../../manuais/gaveta-dinheiro/MEMORIA.md) e
+[`fluxo-codigo.md`](../../../../manuais/gaveta-dinheiro/fluxo-codigo.md).
+
+O que serve para os próximos:
+
+- **Recurso novo com slug antigo se refaz na pasta antiga.** O slug de publicação era o mesmo
+  e o conteúdo velho é o que o recurso novo manda desfazer. Pasta nova deixaria duas páginas
+  se contradizendo no mesmo lugar da ajuda; a imagem antiga do fabricante virou o passo
+  *"desfaça a configuração do driver"*.
+- **Desenho só onde não existe tela, e sem pura.** `diagrama.py` desenha em Pillow e grava
+  direto em `imagens-tratadas/`: a fonte da verdade é o script, e rodar duas vezes dá os
+  mesmos bytes. Vale quando a parte que gera chamado é física (cabo, pulso, chave) — não é
+  licença para desenhar o que a tela mostra. Três erros de leitura que o desenho cometeu:
+  compartimento acima de caixa fechada lê como funil, corpo escuro atrás de bandeja clara lê
+  como notebook, e círculo com um traço dentro lê como botão de liga/desliga, não como
+  fechadura.
+- **Não forje o sucesso que o ambiente não dá.** Sem Windows com servidor de impressão local,
+  nenhuma captura podia mostrar a gaveta abrindo. O manual provou a **configuração** (chave
+  salva, impressora de caixa escolhida, botão aparecendo só depois dos dois passos) e usou o
+  **histórico da falha** como prova de que toda tentativa fica registrada. Nenhum *toast* de
+  sucesso foi montado para a foto, e a captura da mensagem de erro do ambiente foi descartada.
+- **Meça a seta, não estime.** `capturar.py medir` lê a caixa de cada elemento no navegador e
+  multiplica por 1,5 (o `device_scale_factor`), imprimindo a coordenada em pixel da pura. As
+  14 setas acertaram de primeira, contra as duas ou três rodadas de ajuste no olho dos
+  manuais anteriores. Com recorte, coordenada em pixel é melhor que fração: o alvo não muda
+  quando o corte muda.
+- **Modal promocional engole clique e o erro aparece longe.** A campanha BEE BLACK põe um
+  `[role="dialog"]` com fundo `bg-black/80` na frente de tudo; o sintoma foi *elemento não
+  encontrado* no lápis da impressora, 30 segundos depois. O botão de fechar se chama `Close`
+  (em inglês) e a barra do topo fecha por `button[aria-label="Fechar por 48 horas"]`. Fechar
+  as duas logo depois do `abrir()` passou a ser rotina.
+- **`config_cache` no `localStorage` é comprimido e cifrado.** Ler de fora devolve nulo e
+  parece que nada está configurado. Quem diz a verdade é a tela: leia o texto do select.
+- **Link de "configurações avançadas" é alterna.** Decida pelo rótulo visível (*Mostrar* ou
+  *Ocultar*), nunca clicando duas vezes. E o painel do select Radix abre **para cima**,
+  cobrindo o rótulo que a seta precisa marcar: fotografe o estado já escolhido.
 
 ### Painel de parceiro em homologação fala com a sandbox, e escopo que o dono fecha — #134
 
