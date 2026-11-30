@@ -116,7 +116,7 @@ O **status** e a fila ficam no
 | Manual do Fiado — Cobrança agrupada | [`fiado-cobranca-agrupada/`](manuais/fiado-cobranca-agrupada/fiado-cobranca-agrupada.md) |
 | Manual da Ficha Técnica — o custo do prato | [`ficha-tecnica/`](manuais/ficha-tecnica/ficha-tecnica.md) |
 | Manual — Cadastrar forma de recebimento (Delivery, Presencial e PDV) | [`formas-recebimento/`](manuais/formas-recebimento/formas-recebimento.md) |
-| Gaveta de dinheiro — configuração pela impressora | [`gaveta-dinheiro/`](manuais/gaveta-dinheiro/gaveta-dinheiro.md) |
+| Gaveta de dinheiro — a gaveta abre sozinha, pela impressora do caixa | [`gaveta-dinheiro/`](manuais/gaveta-dinheiro/gaveta-dinheiro.md) |
 | Avisos de WhatsApp da entrega | [`gestao-entregas-avisos-whatsapp/`](manuais/gestao-entregas-avisos-whatsapp/gestao-entregas-avisos-whatsapp.md) |
 | Uma entrega do começo ao fim: painel e aplicativo lado a lado | [`gestao-entregas-ciclo-completo/`](manuais/gestao-entregas-ciclo-completo/gestao-entregas-ciclo-completo.md) |
 | Despachar a rota e acompanhar no mapa | [`gestao-entregas-despachar/`](manuais/gestao-entregas-despachar/gestao-entregas-despachar.md) |
