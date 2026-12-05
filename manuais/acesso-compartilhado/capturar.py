@@ -18,9 +18,12 @@ Comandos:
     python3 capturar.py estado      # o que a API devolve hoje (só leitura)
     python3 capturar.py capturar    # as duas puras
     python3 capturar.py medir       # caixa dos elementos, em pixel da pura
+    python3 capturar.py smoke       # NÃO RODE: ver o aviso no próprio comando
+    python3 capturar.py limpar      # encerra o que o smoke criou (lista branca + sentinela)
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -28,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "painel-entregador"
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-from beefood import abrir, after_click, api_get, limpar_tela, sessao  # noqa: E402
+from beefood import (  # noqa: E402
+    LOGIN_EMAIL, abrir, after_click, api_get, api_post, limpar_tela, sessao,
+)
 
 PURAS = Path(__file__).parent / "imagens-puras"
 ROTA = "/usuarios?tab=acessos-compartilhados"
@@ -40,6 +45,9 @@ FILIAL_PERMITIDA = 39202
 # Elenco fictício do material do dono (`material-recebido/telas.md`). Não inventar outro:
 # o manual conta uma história só, e as imagens do material usam este elenco.
 CONVIDADA = {"email": "maria@agenciasabor.com.br", "nome": "Maria Souza"}
+
+# Sentinela do smoke teste: só linha com este nome pode ser encerrada pelo `limpar`.
+NOME_SMOKE = "Teste Acesso Compartilhado"
 GRUPO = "Acesso Funcionário"
 
 
@@ -139,6 +147,71 @@ def cmd_capturar(page, s: dict):
           f"{'nada foi gravado' if len(antes) == len(depois) else 'ATENÇÃO: a lista mudou'}")
 
 
+def cmd_smoke(page, s: dict):
+    """Pergunta à API o que ela faz com um e-mail que **já tem conta** no BeeFood.
+
+    O material do dono conta o fluxo direto ("confirma e o acesso é liberado na hora"), mas
+    o front tem um caminho a mais: o `DialogConfirmarContaExistente`, disparado por um 409
+    com `precisaConfirmar`. Qual dos dois é o de verdade muda o passo a passo do manual.
+
+    ⚠️ **NÃO RODE DE NOVO COM O E-MAIL DO LOGIN.** Rodado uma vez, em 05/12/2026, e o
+    resultado está no `fluxo-codigo.md`: o servidor **não** devolve 409 — ele responde 200,
+    cria o acesso e manda o e-mail. Com o e-mail usado aqui (o próprio login da empresa de
+    testes, escolhido porque com certeza tem conta), esse convite mais o `limpar` que veio
+    depois **desativaram o usuário**, e o login do painel parou de funcionar para toda a
+    casa. O detalhe inteiro está na `MEMORIA.md`.
+
+    Ficou no repositório porque é a prova do que foi medido, e porque a trava vale de
+    lição: para repetir é preciso `VALENDO=1` **e** um e-mail que ninguém use para entrar.
+    """
+    if os.environ.get("VALENDO") != "1":
+        raise SystemExit(
+            "ensaio: este comando grava e já quebrou o login da conta de testes uma vez.\n"
+            "Leia a MEMORIA.md. Para repetir, troque o e-mail por um que ninguém usa para\n"
+            "entrar e rode com VALENDO=1."
+        )
+    _, antes, grupos = lista_da_api(page, s)
+    if not grupos:
+        raise SystemExit("sem grupo de acesso na empresa de testes — não dá para perguntar")
+    grupo = grupos[0]
+    print(f"antes: {len(antes)} acesso(s). Grupo usado: {grupo.get('descricao')}")
+    corpo = {
+        "email": LOGIN_EMAIL,
+        "nome": NOME_SMOKE,
+        "grupoAcessoID": grupo.get("grupoAcessoID"),
+    }
+    st, resp = api_post(page, f"/api/empresa2/convidado/{s['empresaID']}/{s['usuarioID']}", corpo)
+    print(f"POST /convidado (sem confirmarExistente) -> {st}")
+    print(f"  {resp}")
+    _, depois, _ = lista_da_api(page, s)
+    print(f"depois: {len(depois)} acesso(s) — "
+          f"{'nada foi gravado' if len(antes) == len(depois) else 'ATENÇÃO: a lista mudou'}")
+
+
+def cmd_limpar(page, s: dict):
+    """Encerra os acessos que o `smoke` criou — e só eles.
+
+    A lista branca é dupla: o e-mail tem de ser o login da sandbox **e** o nome tem de ser
+    a sentinela `NOME_SMOKE`. Qualquer linha diferente é ignorada em voz alta. Encerrar não
+    apaga a linha (o sistema não apaga ninguém, de propósito), então o que sobra é uma
+    linha com o selo *Acesso revogado* — e é por isso que a sandbox não volta a ter a lista
+    vazia da pura 01.
+    """
+    _, convidados, _ = lista_da_api(page, s)
+    for c in convidados:
+        alvo = c.get("email") == LOGIN_EMAIL and c.get("nome") == NOME_SMOKE and c.get("ativo")
+        if not alvo:
+            print(f"  ignorado: {c.get('nome')} <{c.get('email')}> ativo={c.get('ativo')}")
+            continue
+        st, resp = api_post(
+            page,
+            f"/api/empresa2/convidado/revogar/{s['empresaID']}/{s['usuarioID']}",
+            {"convidadoUsuarioID": c.get("usuarioID")},
+        )
+        print(f"  revogado {c.get('nome')} grupo={c.get('grupoAcessoDescricao')} -> {st} {resp}")
+    cmd_estado(page, s)
+
+
 def medir(page, rotulo: str, alvo):
     """Caixa do elemento em pixel da pura (a captura usa device_scale_factor=1.5)."""
     if not alvo.count():
@@ -197,6 +270,10 @@ def main():
                 cmd_capturar(page, s)
             elif comando == "medir":
                 cmd_medir(page, s)
+            elif comando == "smoke":
+                cmd_smoke(page, s)
+            elif comando == "limpar":
+                cmd_limpar(page, s)
             else:
                 raise SystemExit(f"comando desconhecido: {comando}")
         finally:
