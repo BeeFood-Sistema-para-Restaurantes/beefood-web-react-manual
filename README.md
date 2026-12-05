@@ -55,6 +55,7 @@ O **status** e a fila ficam no
 
 | Manual | Pasta |
 |--------|-------|
+| Acesso compartilhado — dar acesso ao seu painel para o contador, a agência ou o sócio | [`acesso-compartilhado/`](manuais/acesso-compartilhado/acesso-compartilhado.md) |
 | App do entregador: receber na porta | [`app-entregador-cobranca/`](manuais/app-entregador-cobranca/app-entregador-cobranca.md) |
 | Código de barras: ligar a etiqueta e ler o pedido no aplicativo | [`app-entregador-codigo-barras/`](manuais/app-entregador-codigo-barras/app-entregador-codigo-barras.md) |
 | App do entregador: instalar, entrar e ficar disponível | [`app-entregador-entrar/`](manuais/app-entregador-entrar/app-entregador-entrar.md) |

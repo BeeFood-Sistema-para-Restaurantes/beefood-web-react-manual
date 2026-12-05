@@ -1286,6 +1286,7 @@ escrito de propósito bateria.
 | Código de barras no cupom marca o pedido como Pronto | `manuais/delivery-codigo-barras-pronto/` | ✅ Concluído (#132) |
 | Valor fiscal por produto (o brinde do combo na nota) | `manuais/cardapio-valor-fiscal/` | ✅ Concluído (#133) |
 | Natural Bot (ativação pela API Aberta) | `manuais/integracao-natural-bot/` | ✅ Concluído (#134) |
+| Acesso compartilhado (contador, agência, sócio) | `manuais/acesso-compartilhado/` | ✅ Concluído (#135) |
 
 > **Número de manual se escolhe lendo esta tabela, não contando o último que você escreveu.**
 > O rastreio do cliente e o bloco do totem foram produzidos em paralelo, em branches que não
@@ -1338,6 +1339,48 @@ O que serve para os próximos:
 - **Link de "configurações avançadas" é alterna.** Decida pelo rótulo visível (*Mostrar* ou
   *Ocultar*), nunca clicando duas vezes. E o painel do select Radix abre **para cima**,
   cobrindo o rótulo que a seta precisa marcar: fotografe o estado já escolhido.
+
+### Manual escrito a partir de material do dono, e o convite que derrubou o login da sandbox — #135
+
+O dono mandou um `.zip` com cinco documentos e doze imagens — mockups fiéis das telas e
+renderizações dos templates de e-mail de verdade — porque acesso compartilhado **não se
+simula**: fotografar a lista com gente convidada exige convidar gente de verdade, e convidar
+dispara e-mail para o endereço digitado. O material virou `material-recebido/`, versionado
+junto, e o manual nasceu dele. Quatro coisas que valem para o próximo material recebido:
+
+- **Capture o que o material não tem, e só isso.** Aqui foram duas: o **caminho até a tela**
+  (o material nunca diz que *Acessos compartilhados* é uma **aba** de Configuração →
+  Usuários) e o **diálogo de convite de verdade**, com os grupos de acesso da empresa. As
+  dez imagens restantes são do material. Misturar as duas origens é honesto desde que cada
+  uma esteja anotada na `MEMORIA.md` do manual.
+- **Imagem recebida vem com legenda de origem no pé**, citando nome de componente interno.
+  Cortar faz parte do tratamento, e o corte entra no `annotate.py` para ninguém esquecer.
+- **O raio da etiqueta sai da largura**, não de um número fixo: `max(14, 0,0135 × largura)`
+  dá 29 px na captura de 2160, 17 na tela de 1280 e 14 no e-mail de 760. Etiqueta de captura
+  grande sobre e-mail pequeno cobre três linhas de texto.
+- **Para medir alvo em imagem recebida não há navegador**, então o `capturar.py medir` não
+  serve. O substituto é uma **grade de coordenadas** desenhada por cima da pura (40 linhas de
+  PIL: linha a cada 50 px, rótulo a cada 100): as coordenadas saem lidas, não estimadas. E
+  cuidado com a escala do visualizador — a leitura é em pixel da pura, não do que aparece na
+  tela.
+
+> ⛔ **O e-mail do convite nunca pode ser o login de uma conta que alguém usa para entrar.**
+> Esta é a lição caríssima do #135, e ela derruba a captura de **todos** os manuais, não só
+> dele. O material conta o fluxo de quem já tem conta como um passo só, mas o front tem um
+> diálogo a mais (`DialogConfirmarContaExistente`, disparado por `409` `precisaConfirmar`).
+> Para saber qual dos dois é o de verdade, foi feito um smoke teste na API convidando
+> `contato@beefood.com.br` — **o login da empresa de testes** —, escolhido justamente porque
+> com certeza tem conta, com o raciocínio de que um `409` não grava nada. O raciocínio estava
+> certo; o `409` é que não existe: o servidor respondeu **`200`**, com `contaNova: true`,
+> `emailEnviado: true` e **duas** linhas de acesso onde não havia nenhuma. Encerrados os dois
+> acessos pelo `limpar`, o `POST /datasnap/rest/tusuario/validaBeeFood` passou a responder
+> `{"msg":"Usuário inativo.","resultado":false}`, enquanto `POST /api/convidado/login`
+> responde `200` com `empresas: []` — a conta virou convidada sem empresa. **O login do
+> painel da sandbox está fora do ar**, e não há conserto de dentro da sessão: reativar o
+> acesso exige token de lojista, que só se consegue logando. Não existe segunda conta de
+> testes no repositório — `contato@beefood.com.br` / `1q2w3e4r` é a única, em 24 scripts de
+> captura. Antes de qualquer smoke teste que escreva, pergunte-se o que acontece se a
+> resposta **não** for a que você espera.
 
 ### Painel de parceiro em homologação fala com a sandbox, e escopo que o dono fecha — #134
 
