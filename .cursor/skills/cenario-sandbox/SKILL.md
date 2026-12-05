@@ -146,6 +146,30 @@ E uma armadilha de imagem: a observação **sai impressa no cupom**. Se o cenár
 fotografado por um cupom, o marcador não pode ser texto que o cupom imprime — veja a lição do
 #132 na `MEMORIA-GERAL.md`.
 
+### Convite de acesso compartilhado: o `409` esperado não existe, e revogar desativa o usuário
+
+Medido em 05/12/2026, montando o cenário do manual #135. O front espera que
+`POST /api/empresa2/convidado/{empresaID}/{usuarioID}` devolva **`409` com
+`precisaConfirmar`** quando o e-mail convidado já tem conta — é o que dispara o diálogo
+*"Este e-mail já tem uma conta no BeeFood"*. **O servidor não devolve.** Ele responde `200`,
+cria o acesso e manda o e-mail, mesmo sem `confirmarExistente`.
+
+Duas consequências de cenário:
+
+- **Não existe primeiro POST inofensivo nessa rota.** Qualquer convite grava e envia e-mail
+  para o endereço digitado. Se o cenário precisa de linha na lista, use um e-mail de domínio
+  seu, que ninguém use para entrar, e conte com a linha ficando lá: o produto **não apaga**
+  convidado, só marca como revogado.
+- **`/convidado/revogar` desativou o usuário.** Convidado o e-mail do **próprio login** da
+  empresa de testes (`contato@beefood.com.br`), um convite criou **duas** linhas com
+  `contaNova: true`; encerrados os dois acessos, o `validaBeeFood` passou a responder
+  *"Usuário inativo."* e o login do painel caiu para todos os manuais. Detalhe completo na
+  [`MEMORIA-GERAL.md`](../manual-sistema/references/MEMORIA-GERAL.md), seção do #135.
+
+A regra que sai disso, e que vale para qualquer rota de escrita: **antes de rodar o smoke
+teste, escreva o que acontece se a resposta não for a que você espera.** Se a frase ficar
+"aí eu desfaço", confira se o desfazer existe — e se ele não mexe em mais do que você criou.
+
 ### A API pública recusa requisição idêntica em menos de 4 segundos
 
 Medido em 26/10/2026, montando o cenário de estoque do carrossel #16. A API
@@ -322,6 +346,8 @@ python smoketeste.py limpar
 - **Versionar credencial farejada da rede.** Ela não é da sandbox, e o repositório é público.
 - **Deixar lixo na fila.** Cenário montado tem comando de limpeza, e ele roda no fim. O que
   não se apaga, o próximo manual fotografa por engano.
+- **Usar o e-mail do login da conta de testes como dado de cenário.** Foi assim que o #135
+  desativou o usuário da sandbox e derrubou o login de todos os manuais.
 - **Ação destrutiva sem confirmar com o dono.** Passo irreversível pede a técnica do ensaio:
   rodar o fluxo sem o clique final, revisar, e só então repetir para valer.
 
