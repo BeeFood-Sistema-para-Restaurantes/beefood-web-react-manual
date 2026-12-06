@@ -146,6 +146,7 @@ O **status** e a fila ficam no
 | Lançamentos — contas a receber | [`lancamentos-contas-receber/`](manuais/lancamentos-contas-receber/lancamentos-contas-receber.md) |
 | Manual de Fechar a Loja Fora do Horário | [`loja-fechar-pausa/`](manuais/loja-fechar-pausa/loja-fechar-pausa.md) |
 | Mapas do Google no Cardápio Digital | [`mapas-google/`](manuais/mapas-google/mapas-google.md) |
+| MCP — conectar o BeeFood ao ChatGPT ou ao Claude | [`mcp/`](manuais/mcp/mcp.md) |
 | Mercado Pago — cartão de crédito no Cardápio Digital | [`mercado-pago/`](manuais/mercado-pago/mercado-pago.md) |
 | Manual — Taxa e obrigatoriedades de mesa | [`mesas-taxa-obrigatorias/`](manuais/mesas-taxa-obrigatorias/mesas-taxa-obrigatorias.md) |
 | Manual — Entendendo a numeração dos pedidos | [`numeracao-pedidos/`](manuais/numeracao-pedidos/numeracao-pedidos.md) |
