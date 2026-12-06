@@ -1287,6 +1287,7 @@ escrito de propósito bateria.
 | Valor fiscal por produto (o brinde do combo na nota) | `manuais/cardapio-valor-fiscal/` | ✅ Concluído (#133) |
 | Natural Bot (ativação pela API Aberta) | `manuais/integracao-natural-bot/` | ✅ Concluído (#134) |
 | Acesso compartilhado (contador, agência, sócio) | `manuais/acesso-compartilhado/` | ✅ Concluído (#135) |
+| MCP (conectar o BeeFood ao ChatGPT ou ao Claude) | `manuais/mcp/` | ✅ Concluído (#136) |
 
 > **Número de manual se escolhe lendo esta tabela, não contando o último que você escreveu.**
 > O rastreio do cliente e o bloco do totem foram produzidos em paralelo, em branches que não
@@ -1339,6 +1340,46 @@ O que serve para os próximos:
 - **Link de "configurações avançadas" é alterna.** Decida pelo rótulo visível (*Mostrar* ou
   *Ocultar*), nunca clicando duas vezes. E o painel do select Radix abre **para cima**,
   cobrindo o rótulo que a seta precisa marcar: fotografe o estado já escolhido.
+
+### Manual de dentro feito com o print que a gente mesmo publicou — #136
+
+O MCP já tinha três páginas na documentação de API, e o pedido foi um manual **interno**, mais
+detalhado, *"para que o mcp de manual consiga responder com mais detalhes"*. Nenhuma das telas
+abre no Cloud Agent: duas são do ChatGPT e do Claude (conta de terceiro) e a terceira é a de
+consentimento, que exige sessão de lojista — e a sandbox seguia inativa desde o #135. Detalhe
+em [`MEMORIA.md`](../../../../manuais/mcp/MEMORIA.md) e
+[`fluxo-codigo.md`](../../../../manuais/mcp/fluxo-codigo.md).
+
+- **Print publicado pela própria BeeFood é material disponível, e vem com data.** As 19
+  imagens das páginas de MCP estão em `docs.beefood.app/__l5e/assets-v1/<id>/<arquivo>.png`, e
+  o [`importar.py`](../../../../manuais/mcp/importar.py) baixa pelo id. Duas armadilhas: o CDN
+  entrega bytes que o Pillow abre mas não reabre (reescreva o PNG ao gravar) e **o print
+  envelhece junto com a tela** — o da tabela de permissões mostra oito linhas, duas *(em
+  breve)*, contra as treze de hoje. Publicar imagem defasada é aceitável quando não há como
+  refazê-la, desde que o texto avise e a lista que vale esteja em tabela.
+- **Print que já vem marcado não se remarca: numera-se.** As imagens publicadas trazem
+  retângulo verde e, em algumas, seta sem número. Acrescentar seta própria em outro ângulo
+  criaria duas marcações disputando o mesmo alvo; a saída foi correr a seta nova **por cima**
+  da existente, na mesma cor, e colar a etiqueta numerada no fim dela.
+- **A resposta da IA numera a si mesma.** O ChatGPT lista *1..5* os pedidos que encontrou.
+  Etiqueta verde numerada por cima disso é a mesma armadilha dos manuais de aplicativo (#111
+  a #116): a imagem entrou como contexto, sem seta, e o texto diz o que olhar.
+- **Densidade de print importa mais que largura.** As puras vinham de 941 a 1920 px, e a de
+  1920 era 2x de um layout de mil e poucos. Recortada sem reduzir, publicava letra duas vezes
+  maior que a das vizinhas. O `annotate.py` ganhou `escala`, aplicada **antes** de desenhar, e
+  o raio da etiqueta passou a sair da largura **final** — é ela que o leitor vê.
+- **Conversar com o servidor MCP é mais barato que ler o código dele.** `tools/list` por
+  `curl` em `https://docs.beefood.app/mcp` devolve as seis ferramentas com título, descrição e
+  parâmetros, e a descrição do `execute_beefood_request` traz regras que não estão em página
+  nenhuma (confirmar antes de gravar, `403` é escopo faltando, limite de ~1 chamada a cada 4 s
+  nas rotas de resumo). A resposta vem em `text/event-stream`: mande
+  `Accept: application/json, text/event-stream` e leia as linhas `data:`.
+- **Documentação de parceiro erra sobre a nossa tela, e a nossa também.** As duas páginas
+  mandam *"troque de restaurante pela lista logo abaixo do nome"*; a lista de cardápios é
+  `div` sem `onClick`, e o que troca é o **Trocar conta**. Vale a regra do #127, agora com a
+  documentação da casa no lugar do artigo do parceiro: página é fonte do que a integração faz,
+  nunca de como a nossa tela se comporta. O código também desmentiu a contagem de permissões
+  (treze contra nove) e o nome de uma delas (*Loja* na tela, *Restaurante* na página).
 
 ### Manual escrito a partir de material do dono, e o convite que derrubou o login da sandbox — #135
 
