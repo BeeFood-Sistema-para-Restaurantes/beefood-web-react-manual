@@ -47,6 +47,8 @@ Crie um manual novo, **"MCP"**, no grupo de **Aplicativos** (junto de API Aberta
   são treze — a lista que vale é a da tabela.
 - Mantenha a tabela das **treze permissões** e a observação de que Caixa e Usuários não têm
   coluna de Escrita.
+- Na tabela das **seis ferramentas**, mantenha os nomes em inglês como estão: é assim que
+  eles aparecem na tela do Claude, e é por eles que o lojista procura.
 - Mantenha as seções **"O que o MCP não faz"** e **"Quando algo dá errado"** inteiras, sem
   suavizar.
 - Os dados das imagens são da conta de demonstração da BeeFood. Não troque por dado real e

@@ -5,6 +5,10 @@ conectado, você pergunta em português — *"quanto vendi hoje?"*, *"quais pedi
 estão em aberto?"* — e o assistente consulta os **dados reais** do seu
 restaurante para responder.
 
+MCP é o nome do padrão que os assistentes usam para falar com sistemas de fora
+(*Model Context Protocol*). Na prática, você não precisa saber nada disso: é um
+endereço que se cola no assistente, uma vez.
+
 Você conecta uma vez, em cerca de **3 minutos**, e escolhe na hora o que o
 assistente pode ver e o que ele pode alterar. A sua senha é digitada no site da
 BeeFood e **nunca** é entregue ao assistente.
@@ -208,6 +212,26 @@ Depois, clique em **Novo**, no menu lateral, para abrir uma conversa.
 | 2 | *"Usou a integração BeeFood, ferramentas carregadas"* — clicando aí, o Claude mostra quais consultas ele fez. |
 
 ---
+
+## As seis ferramentas que o assistente ganha
+
+A conexão entrega seis ferramentas ao assistente. Os nomes aparecem em inglês — é
+assim que eles chegam —, e o Claude ainda os mostra em lista, como na imagem do
+passo 5. Só a última toca nos dados do seu restaurante; as outras cinco leem a
+documentação pública da API.
+
+| Nome na lista | O que faz |
+|---|---|
+| Search BeeFood API docs | Procura um assunto na documentação da API |
+| Query BeeFood API docs filesystem | Lê uma página inteira da documentação |
+| List endpoints | Lista as rotas documentadas da API |
+| Endpoint details | Detalha uma rota: parâmetros, resposta e erros |
+| Submit documentation feedback | Avisa a BeeFood de um erro na documentação |
+| Authenticate and execute BeeFood request | **Consulta e altera os dados do seu restaurante** — é a única que usa a sua autorização |
+
+As cinco primeiras funcionam mesmo sem conexão autorizada: qualquer assistente lê
+a documentação da BeeFood sem login. O que exige a tela *Conectar com BeeFood* é a
+última.
 
 ## Perguntas que funcionam
 
