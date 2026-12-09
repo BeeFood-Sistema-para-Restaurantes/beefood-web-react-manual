@@ -1288,6 +1288,7 @@ escrito de propósito bateria.
 | Natural Bot (ativação pela API Aberta) | `manuais/integracao-natural-bot/` | ✅ Concluído (#134) |
 | Acesso compartilhado (contador, agência, sócio) | `manuais/acesso-compartilhado/` | ✅ Concluído (#135) |
 | MCP (conectar o BeeFood ao ChatGPT ou ao Claude) | `manuais/mcp/` | ✅ Concluído (#136) |
+| Toqan — conectar o BeeFood à IA do iFood | `manuais/integracao-toqan/` | ✅ Concluído (#137) |
 
 > **Número de manual se escolhe lendo esta tabela, não contando o último que você escreveu.**
 > O rastreio do cliente e o bloco do totem foram produzidos em paralelo, em branches que não
@@ -1296,6 +1297,53 @@ escrito de propósito bateria.
 > cabeçalhos de arquivo e nenhuma citação cruzada, contra 15 menções ao #121 espalhadas pelos
 > quatro manuais do totem, que se citam entre si. Histórico em
 > [`CHECKLIST-MANUAIS.md`](CHECKLIST-MANUAIS.md).
+
+### Conta de terceiro com login hostil, e o filtro da própria tela como técnica — #137
+
+O Toqan é a IA que o iFood oferece aos parceiros, e conectar a BeeFood nele é o MCP do #136
+visto pelo lado de um cliente só. O que esse manual ensinou é quase todo sobre **capturar
+dentro da casa de outra empresa**. Detalhe em
+[`MEMORIA.md`](../../../../manuais/integracao-toqan/MEMORIA.md) e
+[`fluxo-codigo.md`](../../../../manuais/integracao-toqan/fluxo-codigo.md).
+
+- **Portal de terceiro pode não abrir em headless.** O login do iFood Parceiros tem desafio
+  *clique e segure*, e em `headless=True` ele não passa de jeito nenhum. O que funciona é
+  `headless=False` no `DISPLAY=:1` (Xvfb), com `--disable-blink-features=AutomationControlled`,
+  user agent de Chrome de verdade e um `mouse.down()` / `mouse.up()` de 9 segundos sobre o
+  widget. Antes de concluir que o site está fora do ar ou que a conta caiu, **repita headed**.
+- **O painel da BeeFood também recusa headless hoje.** O login passa pela ponte
+  (`/functions/v1/ponte/principal/api/...`) e, em headless, o
+  `POST .../api/tusuario/validaBeeFood` volta como **403 text/html do nginx** — o mesmo `curl`
+  responde 200 e o navegador com janela entra normalmente. Tem cara de "usuário inativo" e não
+  é. Captura de painel: `headless=False`.
+- **Login com código por e-mail se resolve com arquivo, não com espera.** O script imprime
+  `PEDI O CODIGO`, fica lendo `/tmp/<coisa>-codigo.txt` de 5 em 5 segundos e segue quando o
+  arquivo aparece; o código vem do Gmail conectado do dono. Código do iFood vale **8 minutos**,
+  então quem lê tem de estar pronto antes de o script pedir.
+- **Convite de onboarding volta em toda sessão.** O "Conecte seu WhatsApp" do Toqan é um
+  `dialog[open][aria-modal]` que intercepta clique e reaparece a cada login, mesmo com a sessão
+  salva. Fechar os avisos **dentro do `abrir()`**, antes de qualquer captura, e não uma vez só
+  no primeiro acesso.
+- **Janela de autorização estreita pede `full_page`.** A janela que o Toqan abre tem ~465 px e
+  rolagem própria: a tabela de treze permissões não cabe na viewport e a primeira captura saiu
+  com seis linhas. `page.screenshot(full_page=True)` resolve, e a imagem alta se anota com
+  etiqueta nas **duas faixas** (o `annotate.py` ganhou `margem_dir`).
+- **O filtro da própria tela é melhor que montagem.** Para não publicar dezesseis concorrentes,
+  o dono nomeou a saída: *"usa o filtro no top da pagina para filtrar BeeFood. assim todos
+  somem"*. Comparado com a foto costurada do #134, é mais honesto (nada é recortado) e mais
+  útil: o filtro virou **o passo 1** do manual, porque é assim que o lojista acha o cartão.
+  Quando a tela tem busca, use a busca antes de pensar em recorte.
+- **Seta curta, que para na borda do alvo.** Com etiqueta na faixa e alvo no meio da tela, a
+  seta atravessa o conteúdo e a ponta cai em cima da palavra. A correção é mirar a **borda** do
+  elemento (fim da linha, canto da caixa, limite do menu) e aproximar a etiqueta — não é a
+  coordenada do alvo que está errada, é a distância.
+- **Conta de produção de terceiro: senha em variável, sessão em `/tmp`.** A do Toqan ficou em
+  `TOQAN_SENHA`, a sessão em `/tmp/toqan-storage.json`, e nada disso é versionado — regra que
+  veio do #134 e continua valendo. A conta **sandbox** da BeeFood, essa sim, pode ficar no
+  script.
+- **Conexão de teste em conta de terceiro se desfaz e se refaz.** Para refotografar a tela de
+  autorização é preciso desconectar antes; o script ganhou a etapa `desconectar` por isso. Ao
+  terminar, **deixe a conexão ativa**: o dono vai continuar usando.
 
 ### Manual de coisa física, desenho no lugar da tela que não existe — #55 refeito
 
@@ -1417,8 +1465,10 @@ junto, e o manual nasceu dele. Quatro coisas que valem para o próximo material 
 > acessos pelo `limpar`, o `POST /datasnap/rest/tusuario/validaBeeFood` passou a responder
 > `{"msg":"Usuário inativo.","resultado":false}`, enquanto `POST /api/convidado/login`
 > responde `200` com `empresas: []` — a conta virou convidada sem empresa. **O login do
-> painel da sandbox está fora do ar**, e não há conserto de dentro da sessão: reativar o
-> acesso exige token de lojista, que só se consegue logando. Não existe segunda conta de
+> painel da sandbox ficou fora do ar** por duas semanas, e não havia conserto de dentro da
+> sessão: reativar o acesso exige token de lojista, que só se consegue logando.
+> **Em 2026-12-09 a conta voltou** (`validaBeeFood` responde `resultado: true` para
+> `contato@beefood.com.br`, empresa 38311) — o dono reativou. Não existe segunda conta de
 > testes no repositório — `contato@beefood.com.br` / `1q2w3e4r` é a única, em 24 scripts de
 > captura. Antes de qualquer smoke teste que escreva, pergunte-se o que acontece se a
 > resposta **não** for a que você espera.

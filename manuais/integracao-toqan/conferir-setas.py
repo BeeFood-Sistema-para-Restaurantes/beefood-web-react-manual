@@ -7,10 +7,10 @@ Duas perguntas:
 
 A convenção da casa diz que o número aparece em duas posições, e só nessas: `(N)` no
 parágrafo imediatamente **antes** da imagem, ou na tabela imediatamente **depois** dela.
-A busca da tabela para no primeiro `---` ou `##` depois da imagem, e isso importa aqui: a
-resposta do ChatGPT entra sem seta nenhuma (ele numera os próprios pedidos na resposta, e
-etiqueta numerada por cima disso criaria duas numerações na mesma imagem). Sem esse limite,
-o script atravessaria a seção e cobraria as setas da tabela seguinte.
+A busca da tabela para no primeiro `---` ou `##` depois da imagem, e isso importa aqui: as
+duas imagens da conversa citam as setas no parágrafo de cima, e logo abaixo delas vêm
+tabelas de outro assunto (as perguntas que funcionam, os prazos). Sem esse limite, o script
+atravessaria a seção e cobraria setas que não existem.
 
 Rodar dentro da pasta do manual:
 
