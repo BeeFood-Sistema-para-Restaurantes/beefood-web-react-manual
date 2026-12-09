@@ -2,13 +2,17 @@
 
 Cada etapa é um comando, porque conectar é passo único: se uma quebrar, repete-se só ela.
 
-    TOQAN_SENHA='...' DISPLAY=:1 python3 capturar.py <etapa>
+    TOQAN_USUARIO='...' TOQAN_SENHA='...' DISPLAY=:1 python3 capturar.py <etapa>
 
-    lista       o /connections inteiro e o mesmo com o filtro BeeFood digitado
-    conectar    abre o cartão da BeeFood, segue a autorização e fotografa o caminho
-    conectado   a lista depois de conectar (BeeFood na seção Conectado)
-    chat        a conversa de exemplo sobre vendas
-    estado      só imprime o que está conectado hoje, sem tocar em nada
+    lista        o /connections com o filtro BeeFood digitado
+    conectar     abre o cartão da BeeFood, segue a autorização e fotografa o caminho
+    conectado    só imprime a lista depois de conectar
+    menu         o cartão conectado com o menu de três pontinhos aberto
+    ferramentas  o diálogo Gerenciar ferramentas
+    desconectar  desfaz a conexão (é o que permite refotografar a autorização)
+    chat         cria a conversa de exemplo sobre vendas
+    conversa     refotografa a conversa já criada, sem o balão do tour
+    estado       só imprime o que está conectado hoje, sem tocar em nada
 
 O login do portal é pelo **iFood Parceiros** e manda um código de 6 dígitos por e-mail:
 quando o script avisar `PEDI O CODIGO`, grave os dígitos em `/tmp/toqan-codigo.txt`.

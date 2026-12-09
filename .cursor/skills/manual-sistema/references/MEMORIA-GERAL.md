@@ -1337,10 +1337,11 @@ dentro da casa de outra empresa**. Detalhe em
   seta atravessa o conteúdo e a ponta cai em cima da palavra. A correção é mirar a **borda** do
   elemento (fim da linha, canto da caixa, limite do menu) e aproximar a etiqueta — não é a
   coordenada do alvo que está errada, é a distância.
-- **Conta de produção de terceiro: senha em variável, sessão em `/tmp`.** A do Toqan ficou em
-  `TOQAN_SENHA`, a sessão em `/tmp/toqan-storage.json`, e nada disso é versionado — regra que
-  veio do #134 e continua valendo. A conta **sandbox** da BeeFood, essa sim, pode ficar no
-  script.
+- **Conta de produção de terceiro: usuário e senha em variável, sessão em `/tmp`.** No #134 o
+  usuário ficou no script porque era e-mail corporativo descartável; no Toqan o login é o
+  **e-mail pessoal do dono**, e o repositório é público — então os dois foram para
+  `TOQAN_USUARIO` e `TOQAN_SENHA`, com a sessão em `/tmp/toqan-storage.json`. A conta
+  **sandbox** da BeeFood, essa sim, pode ficar no script.
 - **Conexão de teste em conta de terceiro se desfaz e se refaz.** Para refotografar a tela de
   autorização é preciso desconectar antes; o script ganhou a etapa `desconectar` por isso. Ao
   terminar, **deixe a conexão ativa**: o dono vai continuar usando.

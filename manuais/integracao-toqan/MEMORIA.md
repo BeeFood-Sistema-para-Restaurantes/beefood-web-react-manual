@@ -58,7 +58,8 @@ Quatro coisas aprendidas na captura:
 2. **O login manda código de 6 dígitos por e-mail.** O `toqan.py` para, avisa
    `PEDI O CODIGO` e fica lendo `/tmp/toqan-codigo.txt`; o código veio do Gmail
    conectado do dono. A sessão fica em `/tmp/toqan-storage.json` e **nada** da
-   conta de produção do Toqan está versionado — a senha mora em `TOQAN_SENHA`.
+   conta de produção do Toqan está versionado: usuário em `TOQAN_USUARIO`, senha em
+   `TOQAN_SENHA`. O login é o **e-mail pessoal do dono**, e o repositório é público.
 3. **O convite do WhatsApp volta em toda sessão** e é um `dialog` modal que
    intercepta clique. O `abrir()` fecha antes de qualquer captura.
 4. **A janela da autorização é estreita** (≈465 px) e tem rolagem própria: só

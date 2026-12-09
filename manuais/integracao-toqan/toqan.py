@@ -9,8 +9,9 @@ Por isso o login aqui é um **laço que olha a tela e decide**, em vez de uma se
 O código de 2 etapas chega no e-mail do dono: o script escreve `PEDI O CODIGO` no log e
 espera o arquivo `/tmp/toqan-codigo.txt`, que o agente grava depois de ler o e-mail.
 
-A conta é de **produção** (portal do parceiro do dono): a senha vem de `TOQAN_SENHA` e a
-sessão fica em `/tmp/toqan-storage.json`. Nada disso entra no repositório.
+A conta é de **produção** (portal do parceiro do dono): usuário em `TOQAN_USUARIO`, senha em
+`TOQAN_SENHA` e sessão em `/tmp/toqan-storage.json`. Nada disso entra no repositório — o
+repositório é público, e aqui não é conta de sandbox descartável como a do BeeFood.
 """
 from __future__ import annotations
 
@@ -19,7 +20,6 @@ import time
 from pathlib import Path
 
 PORTAL = "https://portal.restaurantes.toqan.com.br"
-USUARIO = "bruno.gallix@gmail.com"
 STATE = Path("/tmp/toqan-storage.json")
 CODIGO = Path("/tmp/toqan-codigo.txt")
 ESPERA = 5000
@@ -110,7 +110,10 @@ def login(page, voltas=14):
 
         campo = page.locator("input[name=username]:visible")
         if campo.count() and campo.first.is_enabled():
-            campo.first.fill(USUARIO)
+            usuario = os.environ.get("TOQAN_USUARIO")
+            if not usuario:
+                raise RuntimeError("defina TOQAN_USUARIO com o login do iFood Parceiros")
+            campo.first.fill(usuario)
             clicar(page, "Continuar")
             continue
 
