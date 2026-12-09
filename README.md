@@ -140,6 +140,7 @@ O **status** e a fila ficam no
 | Pick N Go! — cotar e solicitar entregador no Delivery | [`integracao-pick-n-go/`](manuais/integracao-pick-n-go/integracao-pick-n-go.md) |
 | Integração Repediu — sincronize vendas e rastreie o cardápio digital | [`integracao-repediu/`](manuais/integracao-repediu/integracao-repediu.md) |
 | Route Delivery — o pedido de entrega vira corrida sozinho | [`integracao-route-delivery/`](manuais/integracao-route-delivery/integracao-route-delivery.md) |
+| Toqan — conectar o BeeFood à IA do iFood | [`integracao-toqan/`](manuais/integracao-toqan/integracao-toqan.md) |
 | Ativar integração Uai Rango | [`integracao-uai-rango/`](manuais/integracao-uai-rango/integracao-uai-rango.md) |
 | Configurar Uber Direct no BeeFood | [`integracao-uber-direct/`](manuais/integracao-uber-direct/integracao-uber-direct.md) |
 | Lançamentos — contas a pagar | [`lancamentos-contas-pagar/`](manuais/lancamentos-contas-pagar/lancamentos-contas-pagar.md) |
