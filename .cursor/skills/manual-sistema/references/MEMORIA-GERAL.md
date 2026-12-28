@@ -548,7 +548,9 @@ O MCP `cursor-ide-browser` **não existe** no Cloud Agent. Lá o navegador é o 
   do `/login`. Com
   `user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"`
   o mesmo script entra normalmente, ainda em `headless=True`. Vale para `curl` também: sem
-  trocar o user agent, 403.
+  trocar o user agent, 403. O `abrir()` de `manuais/painel-entregador/beefood.py` — o helper
+  que a maioria dos scripts importa — já manda esse user agent desde o #138; script que não
+  passa por ele precisa mandar o seu.
 - Salvar o `screenshot` **direto** em `imagens-puras/` do manual.
 - Fechar o **banner promocional** do topo antes de capturar (botão × do banner), senão ele
   aparece em todas as imagens.
@@ -1304,6 +1306,7 @@ escrito de propósito bateria.
 | Acesso compartilhado (contador, agência, sócio) | `manuais/acesso-compartilhado/` | ✅ Concluído (#135) |
 | MCP (conectar o BeeFood ao ChatGPT ou ao Claude) | `manuais/mcp/` | ✅ Concluído (#136) |
 | Toqan — conectar o BeeFood à IA do iFood | `manuais/integracao-toqan/` | ✅ Concluído (#137) |
+| Painel de TV (cardápio nas TVs da loja) | `manuais/painel-tv/` | ✅ Concluído (#138) |
 
 > **Número de manual se escolhe lendo esta tabela, não contando o último que você escreveu.**
 > O rastreio do cliente e o bloco do totem foram produzidos em paralelo, em branches que não
@@ -1312,6 +1315,41 @@ escrito de propósito bateria.
 > cabeçalhos de arquivo e nenhuma citação cruzada, contra 15 menções ao #121 espalhadas pelos
 > quatro manuais do totem, que se citam entre si. Histórico em
 > [`CHECKLIST-MANUAIS.md`](CHECKLIST-MANUAIS.md).
+
+### Manual curto de propósito, feito para ser achado — #138
+
+O Painel de TV é um editor de cinco etapas com dezenas de opções, e o pedido do dono foi
+explícito: *"o manual não deve explorar todas opções […] a ideia é criar um SEO desse termo
+pra gente e tbm fazer o nosso mcp entender que existe essa configuração […] com poucas
+imagens e com texto das configurações existentes"*. Isso é um **formato**, não uma versão
+reduzida de um manual normal, e vale guardar:
+
+- **Imagem só para o que o leitor faz**; opção que ele apenas escolhe entre valores vai em
+  **tabela de texto**. Aqui foram 5 imagens para 5 etapas de editor: Aplicativos, a etapa
+  que define o tamanho da parede, a dos horários, a que entrega o link e o resultado na TV.
+  Conteúdo e Layout — as duas mais ricas em opções — não têm captura nenhuma e não fazem
+  falta.
+- **O vocabulário é parte da entrega.** Título, primeira frase e títulos de seção repetem o
+  termo que o cliente digita (*painel de TV*, *cardápio na TV*, *menu board*), e o prompt de
+  publicação pede para **não** trocá-los por sinônimos criativos — é o que o assistente de IA
+  usa para achar a página.
+- **O caminho de menu aparece logo no alto**, numa linha só (*Aplicativos → Painel de TV*),
+  porque é isso que o atendimento e o agente de IA repetem para o cliente.
+
+### Três enganos de automação que o #138 deixou documentados
+
+- **`get_by_role("button", name="PUBLICAR")` pode clicar na barra de etapas.** O nome
+  acessível casa sem olhar maiúscula, e a aba *5 Publicar* vem antes na árvore: o clique não
+  publica, não dá erro e o painel fica "ainda não publicado" sem explicação. Quando a tela tem
+  **rótulo em caixa alta**, filtre por texto do DOM
+  (`locator("button").filter(has_text=re.compile(r"PUBLICAR"))`), que é sensível a caixa.
+- **Situação que depende de sinal só existe enquanto o sinal chega.** O selo *No ar* de uma TV
+  cai em 120 s. A foto saiu com a página da TV **aberta em outra aba do mesmo contexto**, nesta
+  ordem: publicar → abrir a TV → esperar → fotografar a etapa.
+- **Laço sobre cartões muda o próprio rótulo que seleciona os cartões.** O setor aparece como
+  "4 produtos" e vira "3 de 4" assim que um produto é escondido: o seletor casava só com o
+  primeiro formato, a lista encolhia no meio do laço e o `nth()` seguinte estourava por timeout.
+  Quando a ação altera o texto do item, o seletor precisa casar com **os dois estados**.
 
 ### Conta de terceiro com login hostil, e o filtro da própria tela como técnica — #137
 

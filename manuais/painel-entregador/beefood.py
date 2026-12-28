@@ -22,6 +22,13 @@ WAIT = 5000
 # Mesma chave do front (src/lib/api.ts)
 CHAVE_TOKEN = "bf2024_secure_key_token"
 
+# O nginx da API devolve 403 para user agent com "HeadlessChrome" no nome. Nada a ver com
+# o headless em si: basta se apresentar como Chrome normal.
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+)
+
 
 def after_click(page, extra_ms: int = WAIT):
     """Espera o spinner sumir e só então conta os 5 s da regra do projeto."""
@@ -146,6 +153,7 @@ def abrir(p, rota: str = "/delivery", claro: bool = True, viewport=(1440, 900), 
         device_scale_factor=escala,
         locale="pt-BR",
         timezone_id="America/Sao_Paulo",
+        user_agent=USER_AGENT,
         storage_state=str(STATE) if STATE.exists() else None,
     )
     page = ctx.new_page()
