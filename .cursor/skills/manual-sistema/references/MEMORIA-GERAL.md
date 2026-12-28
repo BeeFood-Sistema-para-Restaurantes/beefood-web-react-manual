@@ -274,7 +274,8 @@ com os aparelhos lado a lado. O cliente lê o conjunto numa olhada; o arquivo
 
 - Viewport **390×844**, `device_scale_factor=2` → pura **780×1688**
 - `is_mobile=True`, `has_touch=True`, `locale="pt-BR"`, `LANG=pt_BR.UTF-8`
-- Cardápio: `https://menu.beefood.com.br/beefood3`
+- Cardápio: `https://menu.beefood.app/beefood3` — a `beefood3` foi migrada para a versão
+  nova em dezembro/2026, e o endereço antigo (`menu.beefood.com.br/beefood3`) redireciona
 - **Não clicar Retirada na home** (abre o mapa Leaflet). Modalidade =
   **Retirar no estabelecimento** dentro da sacola
 - Combo de teste: One Burger + Batata frita + Coca 350ml = **R$ 39,00**
@@ -1318,6 +1319,10 @@ escrito de propósito bateria.
 > [`CHECKLIST-MANUAIS.md`](CHECKLIST-MANUAIS.md).
 
 ### Computador e celular na mesma imagem — a montagem do #139
+
+Primo da *tira de celulares* da seção 2, e para outro caso: lá os painéis são todos da
+mesma largura; aqui um é celular e o outro é computador, e é a diferença de altura que
+manda na montagem.
 
 O dono pediu, para as telas do cliente, *"o que o cliente vê na versão mobile + desktop na
 mesma tela"*. O jeito que funcionou, e que o `annotate.py` do
