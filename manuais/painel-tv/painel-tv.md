@@ -16,9 +16,6 @@ cardápio.
 | **O que precisa na loja** | TV com navegador e internet (Smart TV, TV Box, mini PC ou tablet) |
 | **Quantas telas** | De 1 a 6 TVs por painel, e você pode ter mais de um painel |
 
-> **O aplicativo é novo e está sendo liberado por etapas.** Se o cartão *Painel de TV*
-> ainda não aparecer em Aplicativos, fale com o suporte para entrar na liberação.
-
 ---
 
 ## Antes de começar

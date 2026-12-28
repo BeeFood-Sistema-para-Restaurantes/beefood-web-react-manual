@@ -42,14 +42,18 @@ salvou* ao lado do nome do painel. `publicar()` grava antes de publicar e só en
 `acao: 'publicar'`; `pendencias(c)` bloqueia o botão enquanto faltar cardápio, setor ou
 mídia.
 
-## Liberação por empresa
+## Quem enxerga o aplicativo
 
-O cartão está com `allowedEmpresas: [38311]` e `hideIfNotAllowed: true`, ou seja, hoje só
-a empresa do sandbox enxerga o aplicativo em *Aplicativos* — é liberação por etapas, e não
-restrição de plano (não há checagem de plano no cartão nem na rota, que exige apenas a
-permissão `presencial.painelTv` do grupo de acesso). O dono confirmou em 28/12/2026 que o
-recurso vale para **qualquer plano ativo**; por isso o manual afirma isso e avisa, em uma
-linha, que o cartão pode ainda não aparecer. Mesma situação do #136.
+O cartão está com `exigePlanoPago: true` e `hideIfNotAllowed: true` em
+`src/data/appCategories.ts`: aparece para **qualquer plano ativo**, exatamente o que o
+manual afirma, e some de *Aplicativos* em conta sem plano. A rota `/painel-tv` exige, além
+disso, a permissão `presencial.painelTv` do grupo de acesso, e a própria página da TV
+confere o plano ao abrir (`supabase/functions/_shared/planoTv.ts`): sem plano, a TV fica
+apagada.
+
+Durante a produção deste manual o cartão esteve preso a `allowedEmpresas: [38311]`, para
+que o manual existisse antes da liberação. Isso é combinação interna e **não entra no
+manual** — o recurso é liberado para todo mundo junto com a publicação.
 
 ## O que não entrou no manual
 

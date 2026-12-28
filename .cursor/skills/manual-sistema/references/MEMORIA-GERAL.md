@@ -1366,6 +1366,23 @@ reduzida de um manual normal, e vale guardar:
 - **O caminho de menu aparece logo no alto**, numa linha só (*Aplicativos → Painel de TV*),
   porque é isso que o atendimento e o agente de IA repetem para o cliente.
 
+### Liberação por empresa não entra no manual — regra do dono, 28/12/2026
+
+Recurso novo costuma chegar preso a uma lista de empresas (`allowedEmpresas`,
+`EMPRESAS_MENU_CARDAPIOS` e parentes) **para que o manual exista antes da liberação**. Isso é
+combinação interna: quando o manual sai, o recurso é liberado para todo mundo junto com ele.
+
+- **Nunca escrever "está sendo liberado por etapas"** nem mandar o leitor pedir liberação ao
+  suporte. O #136 abriu esse caminho e o #138 o repetiu; no dia da publicação o dono cortou:
+  *"a gente deixa 38311 pra vc criar o manual e depois libera para todos juntos com o manual,
+  ngm precisa saber disso"*.
+- **A trava vista no código não é restrição de plano.** Confira o que o produto realmente
+  exige (no Painel de TV virou `exigePlanoPago: true` no mesmo dia) e escreva isso.
+- **Dependência que é do cliente, sim, entra** — estar na versão nova do cardápio digital
+  (`menu.beefood.app`), ter o módulo contratado, estar com o plano ativo. O que não entra é o
+  nosso cronograma de liberação.
+- O lado técnico mora no `fluxo-codigo.md`, que não é publicado.
+
 ### Três enganos de automação que o #138 deixou documentados
 
 - **`get_by_role("button", name="PUBLICAR")` pode clicar na barra de etapas.** O nome

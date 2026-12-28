@@ -41,8 +41,8 @@ página anterior para substituir.
 - Mantenha os três fatos que evitam chamado: a TV **entra sozinha, sem instalar e sem login**;
   **preço, estoque e produto inativo mudam sozinhos** (publicar só quando o painel muda); e a TV
   **não perde a conexão** quando é desligada.
-- Mantenha o aviso de que o aplicativo **está sendo liberado por etapas** e que o recurso vale
-  para **qualquer plano ativo**. Não transforme isso em restrição de plano.
+- Mantenha a frase de que o recurso vale para **qualquer plano ativo**, e não a transforme em
+  restrição de plano nem em liberação por etapas.
 - Mantenha os três jeitos de pôr a TV no ar (link completo, código em `beefood.app/tv` e QR
   Code) — é a dúvida número um de quem recebe o painel pronto.
 - As imagens são da conta de demonstração da BeeFood; os códigos de TV que aparecem nelas são de
