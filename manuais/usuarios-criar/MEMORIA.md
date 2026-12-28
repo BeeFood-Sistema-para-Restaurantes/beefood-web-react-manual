@@ -70,7 +70,7 @@ Contas de teste do sandbox, atualizadas:
 
 | Login | Senha | Grupo | Gerente |
 |-------|-------|-------|---------|
-| `contato@beefood.com.br` | `1q2w3e4r` | Administrador2 | sim (Principal) |
+| `contato@beefood.com.br` | `Beefoodx1*` | Administrador2 | sim (Principal) |
 | `caixa.manual` | `manual123` | Acesso Funcionário | não |
 | `atendente.parametros` | *(não registrada)* | Acesso Funcionário | não |
 | `estoque.manual` | `manual123` | Acesso Estoque | não |

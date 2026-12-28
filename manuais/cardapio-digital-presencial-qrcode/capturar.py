@@ -28,7 +28,7 @@ STATE = Path("/tmp/beefood3-storage.json")
 DUMP = Path("/tmp/beefood3-presencial-dump.json")
 
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 WAIT = 5000
 ADMIN = "https://beefood.app/cardapio-digital?tab=configuracoes&scrollTo=presencial"
 MENU_P = "https://menu.beefood.com.br/beefood3/?tipo=p"

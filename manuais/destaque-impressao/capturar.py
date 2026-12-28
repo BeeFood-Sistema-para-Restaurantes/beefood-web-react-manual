@@ -23,7 +23,7 @@ PURA.mkdir(exist_ok=True)
 STATE = Path("/tmp/bf3-auth.json")
 WAIT = 5000
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 
 
 def after_click(page, extra_ms: int = WAIT):

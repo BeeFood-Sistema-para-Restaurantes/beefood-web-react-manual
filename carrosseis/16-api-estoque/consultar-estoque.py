@@ -67,7 +67,7 @@ PORTA = 8765
 RETORNO = f"http://localhost:{PORTA}/callback"
 
 LOGIN = os.environ.get("BEEFOOD_LOGIN", "contato@beefood.com.br")
-SENHA = os.environ.get("BEEFOOD_SENHA", "1q2w3e4r")
+SENHA = os.environ.get("BEEFOOD_SENHA", "Beefoodx1*")
 CREDENCIAL = Path(os.environ.get("BEEFOOD_API_CRED", "/tmp/beefood-api-cred.json"))
 
 # O item da demonstração de escrita. É um refrigerante porque é o exemplo que o

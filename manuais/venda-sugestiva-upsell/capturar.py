@@ -29,7 +29,7 @@ PURA.mkdir(exist_ok=True)
 STATE = Path("/tmp/bf3-auth.json")
 WAIT = 5000
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 DRY = os.environ.get("DRY") == "1"
 
 # Exemplo do manual: nomes únicos na base (ela tem 21 nomes repetidos)

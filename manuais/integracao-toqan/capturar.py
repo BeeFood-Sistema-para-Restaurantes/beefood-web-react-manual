@@ -34,7 +34,7 @@ SRC = Path(__file__).resolve().parent / "imagens-puras"
 SRC.mkdir(exist_ok=True)
 
 BF_USUARIO = "contato@beefood.com.br"
-BF_SENHA = os.environ.get("BF_SENHA", "1q2w3e4r")  # conta de testes, descartável
+BF_SENHA = os.environ.get("BF_SENHA", "Beefoodx1*")  # conta de testes, descartável
 
 
 def salvar(page, nome: str, alvo=None):

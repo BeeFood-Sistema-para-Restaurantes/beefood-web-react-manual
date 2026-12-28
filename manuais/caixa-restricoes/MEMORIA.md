@@ -224,7 +224,7 @@ letras, senão o leitor liga o parâmetro e acha que restringiu o caixa.
 | Usuário restrito | **`caixa.manual`** / senha **`manual123`** |
 | Grupo dele | **Acesso Funcionário** (`grupoAcessoID` 71880) |
 | Função Gerente | **não** marcada (de propósito — é o que esconde Cancelamentos) |
-| Usuário admin | `contato@beefood.com.br` / `1q2w3e4r` — **Principal**, Gerente, grupo **Administrador2** (`grupoAcessoID` 71879) |
+| Usuário admin | `contato@beefood.com.br` / `Beefoodx1*` — **Principal**, Gerente, grupo **Administrador2** (`grupoAcessoID` 71879) |
 | Estado dos switches | **tudo religado**, conferido item a item nos dois grupos ao final |
 | Sujeira conhecida | um acréscimo de **R$ 0,01** com observação "teste de permissao - manual" no caixa aberto; um **caixa fechado** (caixaID 967801, terminal "caixa 2") aberto e fechado pelo `caixa.manual` em 19/08 para a restrição 7 — saldo zero, sem operações, sem quebra |
 | IDs úteis | `empresaID` 38311, `filialID` 39202, usuário admin **88711**, usuário restrito **122583** |

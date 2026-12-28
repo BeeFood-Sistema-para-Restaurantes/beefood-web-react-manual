@@ -489,9 +489,17 @@ isso em segundos, e foi assim que a ambiguidade apareceu.
 | Conta | Login | Senha | Observação |
 |-------|-------|-------|------------|
 | beefood1 | `beefood1` | `beefood123` | Conta de teste inicial (tem caixas históricos). |
-| **BeeFood3 - Manual** | `contato@beefood.com.br` | `1q2w3e4r` | **Sandbox dedicado aos manuais.** Usar esta. Usuário **Principal**, Gerente, grupo **Administrador2**. |
+| **BeeFood3 - Manual** | `contato@beefood.com.br` | `Beefoodx1*` | **Sandbox dedicado aos manuais.** Usar esta. Usuário **Principal**, Gerente, grupo **Administrador2**. |
 | caixa.manual | `caixa.manual` | `manual123` | Usuário **restrito** criado em 19/08/2026 para o manual de restrições de caixa. Grupo **Acesso Funcionário**, **sem** função Gerente. Serve para ver o produto com permissões reduzidas. |
 | estoque.manual | `estoque.manual` | `manual123` | Criado em 01/09/2026 no **#76**. Grupo **Acesso Estoque** (71881, criado com as 93 permissões **ligadas**), sem função Gerente. O contador do plano foi a **5/99**. |
+
+> **A senha do sandbox mudou em 2026-12-28**, de `1q2w3e4r` para `Beefoodx1*`, e os 24
+> scripts de captura foram atualizados na mesma rodada. Duas coisas que **não** mudaram e não
+> devem ser trocadas junto: o Basic das APIs internas continua `beetech:1q2w3e4r` (é
+> credencial de API, não login de usuário), e o material que o dono enviou, em
+> `material-recebido/`, fica como foi recebido — os comandos de smoke teste de lá citam a
+> senha velha. Se um script antigo voltar com *senha inválida*, confira esta tabela antes de
+> suspeitar da conta.
 
 > **Telefone de teste no cardápio digital (BeeFood3):** use **(15) 99999-8888**
 > (cliente **Teste Manual**, saldo de cashback **R$ 5,00**). Digite **11 dígitos**
@@ -534,6 +542,13 @@ O MCP `cursor-ide-browser` **não existe** no Cloud Agent. Lá o navegador é o 
   `new_context` — evita relogar em cada script (o login leva ~10s).
 - `viewport={"width":1440,"height":900}` com `device_scale_factor=1.5` → imagens 2160×1350,
   nítidas o bastante para ler os valores das tabelas.
+- **Passe um `user_agent` de Chrome normal no `new_context`.** Desde dezembro/2026 existe
+  filtro por *user agent* na frente da API: o Chromium headless de fábrica (que se anuncia
+  como `HeadlessChrome`) leva **403 text/html do nginx** no `validaBeeFood` e o login nem sai
+  do `/login`. Com
+  `user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"`
+  o mesmo script entra normalmente, ainda em `headless=True`. Vale para `curl` também: sem
+  trocar o user agent, 403.
 - Salvar o `screenshot` **direto** em `imagens-puras/` do manual.
 - Fechar o **banner promocional** do topo antes de capturar (botão × do banner), senão ele
   aparece em todas as imagens.
@@ -1311,11 +1326,15 @@ dentro da casa de outra empresa**. Detalhe em
   `headless=False` no `DISPLAY=:1` (Xvfb), com `--disable-blink-features=AutomationControlled`,
   user agent de Chrome de verdade e um `mouse.down()` / `mouse.up()` de 9 segundos sobre o
   widget. Antes de concluir que o site está fora do ar ou que a conta caiu, **repita headed**.
-- **O painel da BeeFood também recusa headless hoje.** O login passa pela ponte
-  (`/functions/v1/ponte/principal/api/...`) e, em headless, o
-  `POST .../api/tusuario/validaBeeFood` volta como **403 text/html do nginx** — o mesmo `curl`
-  responde 200 e o navegador com janela entra normalmente. Tem cara de "usuário inativo" e não
-  é. Captura de painel: `headless=False`.
+- **O 403 do painel é o user agent, não o headless.** Medido em 2026-12-28, no
+  `POST https://app3.beetechapi.be/api/tusuario/validaBeeFood`: user agent com
+  `HeadlessChrome` → **403 text/html do nginx**; com `curl/8.5.0` → **403**; com user agent de
+  Chrome normal → **200**; sem user agent nenhum → **200**. Ou seja, há filtro por *user
+  agent* na frente da API, e ele pega tanto o `curl` cru quanto o Chromium headless de fábrica.
+  Conferido no navegador: **headless entra** se o contexto for criado com
+  `user_agent="Mozilla/5.0 … Chrome/140.0.0.0 Safari/537.36"`, e cai no `/login` sem ele. Não
+  precisa de `headless=False` para capturar o painel — precisa de user agent de gente. O 403
+  tem cara de "usuário inativo" e não é.
 - **Login com código por e-mail se resolve com arquivo, não com espera.** O script imprime
   `PEDI O CODIGO`, fica lendo `/tmp/<coisa>-codigo.txt` de 5 em 5 segundos e segue quando o
   arquivo aparece; o código vem do Gmail conectado do dono. Código do iFood vale **8 minutos**,
@@ -1470,7 +1489,7 @@ junto, e o manual nasceu dele. Quatro coisas que valem para o próximo material 
 > sessão: reativar o acesso exige token de lojista, que só se consegue logando.
 > **Em 2026-12-09 a conta voltou** (`validaBeeFood` responde `resultado: true` para
 > `contato@beefood.com.br`, empresa 38311) — o dono reativou. Não existe segunda conta de
-> testes no repositório — `contato@beefood.com.br` / `1q2w3e4r` é a única, em 24 scripts de
+> testes no repositório — `contato@beefood.com.br` / `Beefoodx1*` é a única, em 24 scripts de
 > captura. Antes de qualquer smoke teste que escreva, pergunte-se o que acontece se a
 > resposta **não** for a que você espera.
 

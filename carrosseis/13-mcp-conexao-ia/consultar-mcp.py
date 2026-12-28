@@ -66,7 +66,7 @@ PORTA = 8765
 RETORNO = f"http://localhost:{PORTA}/callback"
 
 LOGIN = os.environ.get("BEEFOOD_LOGIN", "contato@beefood.com.br")
-SENHA = os.environ.get("BEEFOOD_SENHA", "1q2w3e4r")
+SENHA = os.environ.get("BEEFOOD_SENHA", "Beefoodx1*")
 TOKEN = Path(os.environ.get("BEEFOOD_MCP_TOKEN", "/tmp/beefood-mcp-token.json"))
 
 # O produto da demonstração de escrita. É uma bebida porque o setor Bebidas da

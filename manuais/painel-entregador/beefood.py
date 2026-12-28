@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 API = "https://app3.beetechapi.be"
 APP = "https://beefood.app"
 STATE = Path("/tmp/beefood3-storage.json")

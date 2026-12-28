@@ -17,7 +17,7 @@ PURA = DIR / "imagens-puras"
 PURA.mkdir(exist_ok=True)
 
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 WAIT = 5000
 STATE = Path("/tmp/beefood3-storage.json")
 

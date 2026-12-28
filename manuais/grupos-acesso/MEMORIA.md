@@ -153,7 +153,7 @@ de que o campo *parece* editável e não é.
 
 | Item | Valor |
 |------|-------|
-| Conta | BeeFood3 - Manual (`contato@beefood.com.br` / `1q2w3e4r`), empresaID **38311**, usuarioID **88711**, grupo Administrador2 (71879), **gerente** |
+| Conta | BeeFood3 - Manual (`contato@beefood.com.br` / `Beefoodx1*`), empresaID **38311**, usuarioID **88711**, grupo Administrador2 (71879), **gerente** |
 | Usuário de teste | `caixa.manual` / `manual123`, usuarioID **122583**, grupo Acesso Funcionário (71880), **não gerente** |
 | Outro usuário no mesmo grupo | `atendente.parametros` (122977) — cuidado: mexer no 71880 afeta os dois |
 | Produto usado nas capturas | **Combo One Burger** (R$ 28,00), setor Combos |

@@ -40,7 +40,7 @@ DEST = "imagens-puras"
 PAINEL = "https://beefood.app/cardapio-digital?tab=whatsapp"
 MENU = "https://menu.beefood.com.br/beefood3"
 STORE = "/tmp/beefood3-storage.json"
-LOGIN = ("contato@beefood.com.br", "1q2w3e4r")
+LOGIN = ("contato@beefood.com.br", "Beefoodx1*")
 
 # O widget flutuante de suporte cobre o canto de baixo e entraria em toda imagem.
 ESCONDER = "div.fixed.bottom-6 { display:none !important }"

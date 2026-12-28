@@ -85,7 +85,7 @@ def login(page, context):
     after_click(page, 7000)
     if page.locator("input#emailOrWhatsapp").count():
         page.fill("input#emailOrWhatsapp", "contato@beefood.com.br")
-        page.fill("input#password", "1q2w3e4r")
+        page.fill("input#password", "Beefoodx1*")
         page.get_by_role("button", name="ENTRAR").click()
         after_click(page, 12000)
         context.storage_state(path=str(STATE))

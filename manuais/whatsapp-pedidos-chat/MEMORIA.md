@@ -41,7 +41,7 @@ público).
   frase do sucesso). **Não confirmar o pedido** (não gravar venda na 3271).
 - Celulares: HTML + Playwright 390×844 DPR 2, no padrão da `MEMORIA-GERAL`
   (tira `montar_celulares`, 2+2 porque quatro numa tira aperta).
-- Login do BeeBot aceita `contato@beefood.com.br` / `1q2w3e4r` (mesmo do
+- Login do BeeBot aceita `contato@beefood.com.br` / `Beefoodx1*` (mesmo do
   BeeFood3). O host redireciona `bot.beefood.com.br` → `bot2.beefood.com.br`.
 - Badge **Pedidos Chat** em `WhatsAppConexaoCard` só aparece com instância
   conectando/conectada. Com a loja desconectada, o caminho é o botão

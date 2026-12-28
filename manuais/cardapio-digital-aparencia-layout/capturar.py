@@ -24,7 +24,7 @@ CFG_DUMP = Path("/tmp/beefood3-aparencia-config.json")
 
 WAIT = 5000
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 ADMIN = "https://beefood.app/cardapio-digital?tab=configuracoes"
 MENU = "https://menu.beefood.com.br/beefood3"
 

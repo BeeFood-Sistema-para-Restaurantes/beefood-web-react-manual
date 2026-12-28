@@ -104,11 +104,11 @@ O `caixa.manual` / `manual123` **já foi usado no #13**. **Não reutilizar.**
 | Grupo | **Acesso Funcionário** (`grupoAcessoID` 71880), com PDV, Caixa, Estoque e Mesas ligados |
 | Onde cadastrar | **Configuração → Usuários → aba Usuários → novo** |
 
-A senha do gerente, na hora de validar, é a do `contato@beefood.com.br` (`1q2w3e4r`).
+A senha do gerente, na hora de validar, é a do `contato@beefood.com.br` (`Beefoodx1*`).
 
 Dois contextos Playwright no mesmo script (já funcionou no #13): admin configura; atendente prova o modal.
 
-O #39 **ensina a criar esse usuário** (print do cadastro com Gerente desligado) e depois mostra o efeito. Não documentar a senha `1q2w3e4r` no texto publicado — dizer “senha do gerente”.
+O #39 **ensina a criar esse usuário** (print do cadastro com Gerente desligado) e depois mostra o efeito. Não documentar a senha `Beefoodx1*` no texto publicado — dizer “senha do gerente”.
 
 ---
 
@@ -473,7 +473,7 @@ Publicação sugerida na mesma ordem dos cards da tela: #39 → #40 → #41 → 
 | Item | Valor / regra |
 |------|----------------|
 | Empresa | BeeFood3 - Manual, `empresaID` 38311, `filialID` 39202 |
-| Admin | `contato@beefood.com.br` / `1q2w3e4r` — **Gerente**, grupo Administrador2 |
+| Admin | `contato@beefood.com.br` / `Beefoodx1*` — **Gerente**, grupo Administrador2 |
 | Usuário #13 (não usar no #39) | `caixa.manual` / `manual123` |
 | Usuário deste bloco | `atendente.parametros` / `manual123` — **criar no #39**, Gerente off |
 | Caixa | precisa estar **aberto** para PDV (#39, #42, #44, #45, #46) |

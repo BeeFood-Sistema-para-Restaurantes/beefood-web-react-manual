@@ -31,7 +31,7 @@ PURA.mkdir(exist_ok=True)
 STATE = Path("/tmp/bf3-auth.json")
 WAIT = 5000
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 TOTEM_URL = ("https://totem.beefood.app/?empresaID=38311&filialID=39202"
              "&token=D3590976-63A1-4FDF-9721-0E054CBF3BB5")
 ADICIONAL = "SUSHI"          # o cardápio adicional, como aparece no seletor

@@ -26,7 +26,7 @@ PDF_BAIXADO = Path("/tmp/cardapio-pdf-manual.pdf")
 WAIT = 5000
 PREVIA = 14000
 LOGIN_EMAIL = "contato@beefood.com.br"
-LOGIN_SENHA = "1q2w3e4r"
+LOGIN_SENHA = "Beefoodx1*"
 DRY = os.environ.get("DRY") == "1"
 
 
