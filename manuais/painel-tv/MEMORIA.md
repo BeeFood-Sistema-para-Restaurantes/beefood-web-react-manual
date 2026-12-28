@@ -32,7 +32,7 @@ do preço e do estoque.
 |---|---|
 | Cinco imagens: Aplicativos, etapa TVs, Programação, Publicar e a TV no ar | São as únicas em que o leitor **sai fazendo algo diferente**. Conteúdo e Layout viraram tabela: o pedido foi explicitamente "poucas imagens e texto das configurações" |
 | Nenhuma seta na imagem da TV | É resultado. Entra por `passthrough()` |
-| Dizer "qualquer plano ativo" e avisar que a liberação é por etapas | O cartão está com `allowedEmpresas: [38311]`, que é rollout e não plano. O dono afirmou o alcance; a linha do aviso evita o chamado de quem não vê o cartão. Mesmo caminho do #136 |
+| Dizer "qualquer plano ativo", e **nada** sobre liberação por etapas | O cartão passou o dia preso a `allowedEmpresas: [38311]` só para o manual existir antes da liberação, e o manual chegou a trazer um aviso disso. O dono cortou em 28/12: a trava é combinação interna, o recurso é liberado para todos junto com a publicação, e ninguém de fora precisa saber. Hoje o cartão está com `exigePlanoPago: true` |
 | Montar o painel de exemplo pelo modelo *Duas TVs lado a lado* | Duas telas mostram o arranjo na parede e o **link por TV** (duas linhas na etapa Publicar) sem deixar a imagem apertada |
 
 ## A captura
