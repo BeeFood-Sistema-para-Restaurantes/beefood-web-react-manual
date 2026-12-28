@@ -54,6 +54,16 @@ Três coisas que custaram tempo:
    `painel-entregador/` ganhou o `user_agent` de Chrome normal no `new_context`, e o login
    headless voltou a funcionar para todos os manuais que o usam.
 
+A imagem da TV ainda deu uma volta a mais. O cardápio da sandbox tem produto clonado de
+manuais antigos de importação, e a grade saía com *Combo Crispy Bbq* ao lado de *Combo
+Crispy Bbq - Clone*, mesmo preço — sujeira de teste que não ilustra nada. Dois comandos
+resolveram: `destaques`, que escolhe à mão os dois produtos grandes da tela *Balcão*, e
+`clones`, que varre os oito setores das TVs e desmarca quem tem *Clone* no nome. O
+seletor dos setores precisa casar com **os dois rótulos** — "4 produtos" enquanto tudo
+está na tela e "3 de 4" depois que algum produto é escondido —, senão a lista encolhe no
+meio do laço e o índice seguinte estoura. A imagem publicada é a primeira página do
+ciclo, escolhida entre cinco candidatas do comando `paginas`.
+
 ## Estado
 
 - Manual pronto: `painel-tv.md`, 5 imagens, 13 setas, três validadores limpos.

@@ -152,8 +152,8 @@ annotate(
     "03-programacao-horarios.png",
     [
         (1, 960, 300, 1300, 300),    # NOVO HORÁRIO
-        (2, 1358, 430, 1455, 370),   # faixa de horas e dias do horário
-        (3, 814, 860, 1180, 860),    # acrescentar tela ao que passa nessa TV
+        (2, 1266, 389, 1510, 389),   # quadro com nome, faixa de horas e dias do turno
+        (3, 754, 776, 1180, 776),    # acrescentar tela ao que passa nessa TV
     ],
     corte=(310, 60, 2160, 1270),
     escala=0.62,
@@ -182,4 +182,5 @@ annotate(
 
 # ------------------------------------------------------ 5. a TV no ar
 
-passthrough("05-tv-no-ar.png", escala=0.667)
+# 2880x1620 (1920x1080 de TV vezes o device_scale_factor) cai em 1280x720 redondo.
+passthrough("05-tv-no-ar.png", escala=1280 / 2880)

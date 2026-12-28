@@ -187,6 +187,11 @@ def cap_programacao(page):
     if len(page.locator("button:has(svg.lucide-clock)").all()) < 2:
         page.get_by_role("button", name="NOVO HORÁRIO").first.click()
         after_click(page, 4000)
+    # O quadro com nome, faixa de hora e dias da semana só aparece com um turno que não
+    # seja o *Dia todo* selecionado. Criar o horário já o seleciona; em painel que já tem
+    # o turno, é preciso clicar nele, senão a foto sai sem os campos que o manual explica.
+    page.get_by_role("button", name="Almoço").first.click()
+    after_click(page, 4000)
     descansar(page)
     tirar(page, "03-programacao-horarios.png")
 
@@ -291,6 +296,90 @@ def cmd_final(page, ctx):
     tv.close()
 
 
+def cmd_destaques(page, s: dict):
+    """Escolhe à mão os dois produtos grandes da tela Balcão da TV 1.
+
+    Sem isso o painel escolhe sozinho, e o cardápio da sandbox tem produto clonado: a TV
+    saía com *Combo Crispy Bbq* e *Combo Crispy Bbq - Clone* lado a lado, que é sujeira de
+    ambiente de teste e não serve para ilustrar manual.
+    """
+    abrir_painel(page, etapa=4)
+    page.get_by_label("Editar Balcão").first.click()
+    after_click(page, 4000)
+    dlg = page.locator('[role="dialog"]').last
+    for i, produto in enumerate(("Combo One Burger", "One Classic")):
+        dlg.locator('button:has(svg.lucide-chevron-down)').nth(i).click()
+        page.wait_for_timeout(1200)
+        page.get_by_label("Buscar produto").fill(produto)
+        page.wait_for_timeout(1500)
+        escolha = page.locator('[data-radix-popper-content-wrapper] button').filter(
+            has_text=produto).first
+        print("escolhendo:", escolha.inner_text().replace("\n", " "))
+        escolha.click()
+        page.wait_for_timeout(1500)
+    dlg.get_by_role("button", name="PRONTO").first.click()
+    after_click(page, 4000)
+    print("telas da TV 1 agora:", page.locator("p.text-xs").first.inner_text())
+
+
+def cmd_esconder_clones(page, s: dict):
+    """Tira das TVs os produtos com *Clone* no nome.
+
+    São sujeira de ambiente de teste (ficaram de manuais antigos de importação de
+    cardápio) e apareciam na grade da TV ao lado do original, com o mesmo preço.
+    """
+    abrir_painel(page, etapa=2)
+    # O rótulo do setor é "4 produtos" enquanto tudo está na tela e "3 de 4" depois que
+    # algum produto é escondido — o seletor precisa casar com os dois, senão a lista
+    # encolhe no meio do laço e o índice seguinte não existe mais.
+    SETOR = re.compile(r"(\d+ produtos?|\d+ de \d+)$")
+    nomes = [c.split("\n")[0] for c in page.locator("button").filter(has_text=SETOR).all_inner_texts()]
+    print("setores nas TVs:", nomes)
+    for i, setor in enumerate(nomes):
+        cartao = page.locator("button").filter(has_text=SETOR).nth(i)
+        cartao.click()
+        after_click(page, 4000)
+        busca = page.get_by_label("Buscar produto do setor")
+        if not busca.count():
+            print("o setor", setor, "não abriu a lista de produtos")
+            continue
+        busca.fill("Clone")
+        page.wait_for_timeout(2500)
+        caixas = page.locator('button[role="checkbox"][data-state="checked"]')
+        print(f"{setor}: {caixas.count()} clone(s) marcados")
+        for _ in range(caixas.count()):
+            caixas.first.click()
+            page.wait_for_timeout(900)
+        page.wait_for_timeout(2500)
+    abrir_painel(page, etapa=5)
+    botao = botao_publicar(page)
+    if botao.is_enabled():
+        botao.click()
+        after_click(page, 8000)
+        print("publicado")
+
+
+def cmd_paginas(page, ctx):
+    """Fotografa várias páginas do ciclo da TV 1, para escolher a melhor.
+
+    A tela *Balcão* do exemplo tem cinco páginas de 15 s: o que aparece depende do
+    instante do print, e nem toda página é boa de publicar (o cardápio da sandbox tem
+    produto clonado, com nome repetido). As candidatas vão para `/tmp`, e só a escolhida
+    entra em `imagens-puras/`.
+    """
+    abrir_painel(page, etapa=5)
+    codigo = page.locator("p.font-mono").first.inner_text().strip()
+    tv = ctx.new_page()
+    tv.set_viewport_size({"width": 1920, "height": 1080})
+    tv.goto(f"{PAINEL}/tv/{codigo}", wait_until="domcontentloaded")
+    tv.wait_for_timeout(15000)
+    for i in range(5):
+        tv.screenshot(path=f"/tmp/tv-pagina-{i + 1}.png")
+        print("candidata: /tmp/tv-pagina-%d.png" % (i + 1))
+        tv.wait_for_timeout(15500)
+    tv.close()
+
+
 def cmd_capturar(page, ctx, passos: set[str]):
     if "aplicativos" in passos:
         cap_aplicativos(page)
@@ -351,6 +440,12 @@ if __name__ == "__main__":
         elif comando == "capturar":
             cmd_capturar(page, ctx, set(sys.argv[2:]) or
                          {"aplicativos", "tvs", "programacao", "publicar", "tv"})
+        elif comando == "clones":
+            cmd_esconder_clones(page, s)
+        elif comando == "destaques":
+            cmd_destaques(page, s)
+        elif comando == "paginas":
+            cmd_paginas(page, ctx)
         elif comando == "medir":
             cmd_medir(page, s)
         elif comando == "final":

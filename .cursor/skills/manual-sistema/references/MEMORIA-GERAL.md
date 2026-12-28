@@ -1336,7 +1336,7 @@ reduzida de um manual normal, e vale guardar:
 - **O caminho de menu aparece logo no alto**, numa linha só (*Aplicativos → Painel de TV*),
   porque é isso que o atendimento e o agente de IA repetem para o cliente.
 
-### Dois enganos de automação que o #138 deixou documentados
+### Três enganos de automação que o #138 deixou documentados
 
 - **`get_by_role("button", name="PUBLICAR")` pode clicar na barra de etapas.** O nome
   acessível casa sem olhar maiúscula, e a aba *5 Publicar* vem antes na árvore: o clique não
@@ -1346,6 +1346,10 @@ reduzida de um manual normal, e vale guardar:
 - **Situação que depende de sinal só existe enquanto o sinal chega.** O selo *No ar* de uma TV
   cai em 120 s. A foto saiu com a página da TV **aberta em outra aba do mesmo contexto**, nesta
   ordem: publicar → abrir a TV → esperar → fotografar a etapa.
+- **Laço sobre cartões muda o próprio rótulo que seleciona os cartões.** O setor aparece como
+  "4 produtos" e vira "3 de 4" assim que um produto é escondido: o seletor casava só com o
+  primeiro formato, a lista encolhia no meio do laço e o `nth()` seguinte estourava por timeout.
+  Quando a ação altera o texto do item, o seletor precisa casar com **os dois estados**.
 
 ### Conta de terceiro com login hostil, e o filtro da própria tela como técnica — #137
 
