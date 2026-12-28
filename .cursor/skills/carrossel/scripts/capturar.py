@@ -54,7 +54,10 @@ BASE = "https://beefood.app"
 # descartáveis de uma empresa de testes; o dono já decidiu que podem ficar
 # versionadas. Sobrescreva por variável de ambiente se precisar de outra conta.
 LOGIN = os.environ.get("BEEFOOD_LOGIN", "contato@beefood.com.br")
-SENHA = os.environ.get("BEEFOOD_SENHA", "1q2w3e4r")
+SENHA = os.environ.get("BEEFOOD_SENHA", "Beefoodx1*")
+
+USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36")
 
 # device_scale_factor alto para o print continuar legível depois de entrar
 # reduzido na moldura do slide.
@@ -120,8 +123,12 @@ def sessao(dispositivo: str = "painel", publico: bool = False):
         # LANG no processo é o que faz campo de hora e data sair em 24 h.
         navegador = p.chromium.launch(
             env={**os.environ, "LANG": "pt_BR.UTF-8", "LANGUAGE": "pt_BR"})
+        # O `user_agent` não é enfeite: há filtro por user agent na frente da API, e o
+        # Chromium headless de fábrica (que se anuncia como `HeadlessChrome`) leva 403 do
+        # nginx no login. Com user agent de Chrome normal, headless entra.
         opcoes = dict(DISPOSITIVOS[dispositivo],
-                      locale="pt-BR", timezone_id="America/Sao_Paulo")
+                      locale="pt-BR", timezone_id="America/Sao_Paulo",
+                      user_agent=USER_AGENT)
 
         if publico:
             ctx = navegador.new_context(**opcoes)
