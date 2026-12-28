@@ -87,6 +87,7 @@ O **status** e a fila ficam no
 | Botão de WhatsApp no cardápio digital | [`cardapio-digital-botao-whatsapp/`](manuais/cardapio-digital-botao-whatsapp/cardapio-digital-botao-whatsapp.md) |
 | Manual de Capas e Destaques | [`cardapio-digital-capas-destaques/`](manuais/cardapio-digital-capas-destaques/cardapio-digital-capas-destaques.md) |
 | Desconto e acréscimo nas formas de recebimento | [`cardapio-digital-desconto-formas/`](manuais/cardapio-digital-desconto-formas/cardapio-digital-desconto-formas.md) |
+| Cardápio digital: mais de um cardápio no mesmo link | [`cardapio-digital-multicardapio/`](manuais/cardapio-digital-multicardapio/cardapio-digital-multicardapio.md) |
 | Cardápio digital presencial e QR Code | [`cardapio-digital-presencial-qrcode/`](manuais/cardapio-digital-presencial-qrcode/cardapio-digital-presencial-qrcode.md) |
 | Manual do Modo Kiosk — travar o tablet no cardápio | [`cardapio-digital-tablet-modo-kiosk/`](manuais/cardapio-digital-tablet-modo-kiosk/cardapio-digital-tablet-modo-kiosk.md) |
 | Manual do Cardápio — Fundamentos | [`cardapio-fundamentos/`](manuais/cardapio-fundamentos/cardapio-fundamentos.md) |

@@ -274,7 +274,8 @@ com os aparelhos lado a lado. O cliente lê o conjunto numa olhada; o arquivo
 
 - Viewport **390×844**, `device_scale_factor=2` → pura **780×1688**
 - `is_mobile=True`, `has_touch=True`, `locale="pt-BR"`, `LANG=pt_BR.UTF-8`
-- Cardápio: `https://menu.beefood.com.br/beefood3`
+- Cardápio: `https://menu.beefood.app/beefood3` — a `beefood3` foi migrada para a versão
+  nova em dezembro/2026, e o endereço antigo (`menu.beefood.com.br/beefood3`) redireciona
 - **Não clicar Retirada na home** (abre o mapa Leaflet). Modalidade =
   **Retirar no estabelecimento** dentro da sacola
 - Combo de teste: One Burger + Batata frita + Coca 350ml = **R$ 39,00**
@@ -1307,6 +1308,7 @@ escrito de propósito bateria.
 | MCP (conectar o BeeFood ao ChatGPT ou ao Claude) | `manuais/mcp/` | ✅ Concluído (#136) |
 | Toqan — conectar o BeeFood à IA do iFood | `manuais/integracao-toqan/` | ✅ Concluído (#137) |
 | Painel de TV (cardápio nas TVs da loja) | `manuais/painel-tv/` | ✅ Concluído (#138) |
+| Mais de um cardápio no cardápio digital | `manuais/cardapio-digital-multicardapio/` | ✅ Concluído (#139) |
 
 > **Número de manual se escolhe lendo esta tabela, não contando o último que você escreveu.**
 > O rastreio do cliente e o bloco do totem foram produzidos em paralelo, em branches que não
@@ -1315,6 +1317,39 @@ escrito de propósito bateria.
 > cabeçalhos de arquivo e nenhuma citação cruzada, contra 15 menções ao #121 espalhadas pelos
 > quatro manuais do totem, que se citam entre si. Histórico em
 > [`CHECKLIST-MANUAIS.md`](CHECKLIST-MANUAIS.md).
+
+### Computador e celular na mesma imagem — a montagem do #139
+
+Primo da *tira de celulares* da seção 2, e para outro caso: lá os painéis são todos da
+mesma largura; aqui um é celular e o outro é computador, e é a diferença de altura que
+manda na montagem.
+
+O dono pediu, para as telas do cliente, *"o que o cliente vê na versão mobile + desktop na
+mesma tela"*. O jeito que funcionou, e que o `annotate.py` do
+`cardapio-digital-multicardapio/` deixa pronto para copiar, é um `montar()` ao lado do
+`annotate()` de sempre:
+
+- **Uma pura por largura.** O `capturar.py` fotografa a mesma página duas vezes, com os dois
+  contextos da casa (celular `390x844` @2 com `is_mobile`, computador `1440x900` @1.5), e
+  grava `NN-assunto-celular.png` e `NN-assunto-computador.png`.
+- **A escala do celular é a que iguala a altura do painel do computador**, e não a escala
+  padrão. Painel baixo ao lado de painel alto deixa uma faixa de fundo vazia no meio da
+  imagem, que é o que mais estraga a montagem. Conta: `escala_celular = altura_do_painel_pc /
+  altura_do_recorte_do_celular`.
+- **As setas são desenhadas depois da colagem**, sobre a montagem inteira, com um raio só —
+  desenhar antes, em cada painel, faz o número do celular sair menor que o do computador.
+  A coordenada continua sendo em **pixel da pura** de cada painel; quem converte é a função.
+- Legenda curta em cima de cada painel (*No computador*, *No celular*) e moldura de 1 px
+  resolvem a leitura sem explicar nada no texto.
+
+Duas armadilhas do cardápio público, que valem para qualquer captura dele:
+
+- **Ele guarda a configuração por cerca de um minuto.** Mexer no painel e fotografar na
+  sequência devolve a versão antiga — e sem erro nenhum. Confira na própria imagem um
+  elemento que só existe no estado novo (aqui, o título *Categorias N* do layout por
+  setores) antes de dar a captura por boa.
+- **Balão do WhatsApp e faixa de cupom cobrem o conteúdo.** O balão é fixo e só sai por CSS;
+  a faixa sai escondendo o elemento que contém o texto dela.
 
 ### Manual curto de propósito, feito para ser achado — #138
 
